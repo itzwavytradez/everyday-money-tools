@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://everyday-money-tools-9ic.pages.dev/sitemap.xml
