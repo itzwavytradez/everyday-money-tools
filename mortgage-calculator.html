@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mortgage Calculator | Everyday Money Tools</title><meta name="description" content="Estimate monthly principal, interest, property tax and home insurance."><link rel="canonical" href="https://itzwavytradez.github.io/everyday-money-tools/mortgage-calculator.html"><style>
+    :root{--navy:#102a43;--blue:#1769aa;--teal:#16a085;--ink:#172b4d;--muted:#62748a;--bg:#f4f7fb;--line:#dce5ef;--white:#fff;--shadow:0 10px 30px rgba(16,42,67,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{background:var(--navy);color:#fff;padding:18px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1.18rem;font-weight:800;letter-spacing:-.03em;text-decoration:none}.brand span{color:#66d9c0}.nav a:not(.brand){text-decoration:none;color:#dce8f3;font-size:.94rem;margin-left:18px}
+    .hero{background:linear-gradient(135deg,#102a43,#174e78);color:#fff;padding:64px 0 58px}.hero-inner{max-width:760px}.eyebrow{color:#8de3d0;text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:.12em}.hero h1{font-size:clamp(2.1rem,5vw,3.65rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0 16px}.hero p{font-size:1.1rem;color:#d9e6f2;max-width:650px;margin:0 0 26px}.cta{display:inline-block;background:#20b394;color:#062b2a;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px}
+    .trust{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:25px;color:#d9e6f2;font-size:.9rem}.trust span:before{content:"✓";color:#8de3d0;font-weight:900;margin-right:8px}
+    main{padding:38px 0 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.section-head h2{font-size:1.8rem;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);margin:5px 0 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.tool{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:var(--shadow);scroll-margin-top:20px}.tool h3{font-size:1.25rem;margin:0 0 5px;letter-spacing:-.02em}.tool .desc{color:var(--muted);font-size:.94rem;margin:0 0 18px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-size:.84rem;font-weight:700;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid #cbd7e3;border-radius:9px;padding:11px 10px;font:inherit;color:var(--ink);background:#fff}.field input:focus,.field select:focus{outline:3px solid rgba(23,105,170,.15);border-color:var(--blue)}
+    .calc-btn{border:0;background:var(--blue);color:#fff;font:700 .95rem inherit;padding:11px 16px;border-radius:9px;cursor:pointer;margin-top:16px}.calc-btn:hover{background:#10558d}.result{display:none;background:#eef8f5;border:1px solid #c8e9df;border-radius:11px;padding:14px;margin-top:16px}.result.show{display:block}.result strong{display:block;color:#075e4d;font-size:1.5rem;letter-spacing:-.03em}.result small{display:block;color:#42665f;margin-top:3px}.result .details{font-size:.9rem;color:#31554e;margin-top:8px}
+    .ad-slot{background:#fff;border:1px dashed #bdcbd8;border-radius:12px;min-height:100px;display:flex;align-items:center;justify-content:center;color:#8796a6;font-size:.8rem;margin:26px 0;text-align:center;padding:12px}
+    .content{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:28px}.content h2{margin:0 0 8px}.content p,.content li{color:#52667d}.faq{border-top:1px solid var(--line);padding:15px 0}.faq h3{font-size:1rem;margin:0 0 5px}.faq p{margin:0}
+    footer{background:#0b2033;color:#d6e1eb;padding:30px 0;font-size:.9rem}footer a{color:#d6e1eb}footer p{margin:5px 0}
+    .fine{font-size:.8rem;color:var(--muted);margin-top:12px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:10}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:48px 0}.nav a:not(.brand){margin-left:8px;font-size:.85rem}.section-head{display:block}.fields{gap:11px}}
+    @media(max-width:430px){.fields{grid-template-columns:1fr}.tool{padding:18px}.nav a:not(.brand){display:none}}
+  </style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">Everyday <span>Money</span> Tools</a><nav><a href="index.html#calculators">All calculators</a></nav></div></header><section class="hero"><div class="wrap hero-inner"><h1>Free Mortgage Calculator</h1><p>Estimate monthly principal, interest, property tax and home insurance.</p></div></section><main class="wrap" style="max-width:800px"><section class="tool" id="mortgage">
+      <h2>Mortgage Calculator</h2><p class="desc">Estimate your monthly home payment, including property tax and insurance.</p>
+      <div class="fields">
+        <div class="field"><label for="homePrice">Home price ($)</label><input id="homePrice" type="number" min="0" value="300000"></div>
+        <div class="field"><label for="downPayment">Down payment ($)</label><input id="downPayment" type="number" min="0" value="60000"></div>
+        <div class="field"><label for="mortRate">Interest rate (%)</label><input id="mortRate" type="number" min="0" step=".01" value="6.5"></div>
+        <div class="field"><label for="mortYears">Loan term (years)</label><select id="mortYears"><option>15</option><option selected>30</option><option>20</option><option>10</option></select></div>
+        <div class="field"><label for="propertyTax">Annual property tax ($)</label><input id="propertyTax" type="number" min="0" value="3600"></div>
+        <div class="field"><label for="homeInsurance">Annual home insurance ($)</label><input id="homeInsurance" type="number" min="0" value="1500"></div>
+      </div>
+      <button class="calc-btn" onclick="mortgageCalc()">Calculate payment</button><div class="result" id="mortResult" aria-live="polite"></div>
+    </section><section class="content"><h2>How to use this calculator</h2><p>Enter the purchase price, down payment, annual interest rate and loan term. Add annual property tax and insurance estimates.</p><h2>How the estimate works</h2><p>A $300,000 home with $60,000 down leaves $240,000 to finance. The fixed monthly principal and interest payment is calculated over the selected term; annual taxes and insurance are divided by 12.</p><p>For educational planning only. Results are estimates, not financial or tax advice.</p></section><section class="content"><h2>Frequently asked questions</h2><div class="faq"><h3>Does this include mortgage insurance?</h3><p>No. Add any mortgage insurance, HOA dues and other costs separately.</p></div><div class="faq"><h3>What happens with a longer term?</h3><p>A longer term generally lowers the monthly principal and interest payment but increases total interest at the same rate.</p></div></section><section class="content"><h2>Explore more free calculators</h2><p><a href="mortgage-calculator.html">Mortgage Calculator</a> · <a href="compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="retirement-calculator.html">Retirement Calculator</a> · <a href="take-home-pay-calculator.html">Take-Home Pay Calculator</a> · <a href="auto-loan-calculator.html">Auto Loan Calculator</a> · <a href="personal-loan-calculator.html">Personal Loan Calculator</a></p></section></main><footer><div class="wrap">
+  <strong>Everyday Money Tools</strong>
+  <p>Free calculators for clearer everyday money decisions.</p>
+  <p><a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p>© <span id="year"></span> Everyday Money Tools. All rights reserved.</p>
+</div></footer><script>
+  const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
+  const num = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+  const show = (id, headline, detail) => {const el=document.getElementById(id);el.innerHTML='<strong>'+headline+'</strong><small>'+detail+'</small>';el.classList.add('show');};
+  function payment(principal, annualRate, periods) {
+    if (principal<=0 || periods<=0) return 0;
+    const r=annualRate/1200;
+    return r===0?principal/periods:principal*r/(1-Math.pow(1+r,-periods));
+  }
+  function mortgageCalc(){
+    const price=num('homePrice'),down=num('downPayment'),rate=num('mortRate'),years=num('mortYears');
+    if(down>=price||price<=0){show('mortResult','Check your numbers','The down payment must be less than the home price.');return;}
+    const principal=price-down,months=years*12,pmt=payment(principal,rate,months),tax=num('propertyTax')/12,ins=num('homeInsurance')/12;
+    show('mortResult',money(pmt+tax+ins)+' / month','Principal & interest: '+money(pmt)+' · Property tax: '+money(tax)+' · Insurance: '+money(ins)+'. Excludes HOA fees and possible mortgage insurance.');
+  }
+  function compoundCalc(){
+    const initial=num('principal'),monthly=num('monthlyAdd'),annual=num('compoundRate')/100,years=num('compoundYears'),freq=Number(document.getElementById('compoundFreq').value);
+    if(years<=0||years>100){show('compoundResult','Check your numbers','Enter a time period from 1 to 100 years.');return;}
+    const periods=years*freq,rate=Math.pow(1+annual/freq,freq/12)-1;
+    let balance=initial;
+    for(let i=0;i<years*12;i++) balance=balance*(1+rate)+monthly;
+    const contributed=initial+monthly*years*12;
+    show('compoundResult',money(balance)+' estimated future value','Your contributions: '+money(contributed)+' · Estimated growth: '+money(balance-contributed)+'. Assumes steady returns and monthly deposits; actual investment returns vary.');
+  }
+  function retirementCalc(){
+    const balance=num('retBalance'),monthly=num('retMonthly'),rate=num('retReturn')/1200,years=num('retYears');
+    if(years<=0||years>70){show('retResult','Check your numbers','Enter a time period from 1 to 70 years.');return;}
+    let future=balance;
+    for(let i=0;i<years*12;i++) future=future*(1+rate)+monthly;
+    const contributed=balance+monthly*years*12,withdrawal=future*.04/12;
+    show('retResult',money(future)+' estimated retirement balance','Your contributions: '+money(contributed)+' · Estimated growth: '+money(future-contributed)+' · Illustrative 4% annual withdrawal: '+money(withdrawal)+'/month. Not a guaranteed income amount.');
+  }
+  function taxCalc(){
+    const salary=num('annualSalary'),periods=Number(document.getElementById('payPeriods').value),fed=num('federalRate')/100,state=num('stateRate')/100,fica=num('ficaRate')/100,other=num('otherDeductions');
+    const gross=salary/periods,taxes=gross*(fed+state+fica),net=Math.max(0,gross-taxes-other);
+    show('taxResult',money(net)+' estimated per paycheck','Gross: '+money(gross)+' · Estimated taxes: '+money(taxes)+' · Other deductions: '+money(other)+'. Annual take-home estimate: '+money(net*periods)+'.');
+  }
+  function autoCalc(){
+    const price=num('carPrice'),down=num('carDown'),rate=num('carRate'),months=num('carMonths');
+    if(down>=price||price<=0){show('autoResult','Check your numbers','The down payment must be less than the vehicle price.');return;}
+    const principal=price-down,pmt=payment(principal,rate,months),total=pmt*months;
+    show('autoResult',money(pmt)+' / month','Amount financed: '+money(principal)+' · Total interest: '+money(total-principal)+' · Total payments: '+money(total)+'. Excludes taxes, title, registration and fees.');
+  }
+  function personalLoanCalc(){
+    const principal=num('loanAmount'),rate=num('loanApr'),months=num('loanTerm');
+    if(principal<=0||months<=0||months>600){show('loanResult','Check your numbers','Enter a loan amount above zero and a term from 1 to 600 months.');return;}
+    const pmt=payment(principal,rate,months),total=pmt*months;
+    show('loanResult',money(pmt)+' / month','Total interest: '+money(total-principal)+' · Total repayment: '+money(total)+'. Excludes any origination or other fees.');
+  }
+  document.getElementById('year').textContent=new Date().getFullYear();
+  // Show useful sample calculations on first load.
+  mortgageCalc();
+</script></body></html>

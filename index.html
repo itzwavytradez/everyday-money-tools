@@ -62,7 +62,7 @@
   <div class="ad-slot" aria-label="Advertisement placement">Advertisement space</div>
   <div class="grid">
     <section class="tool" id="mortgage">
-      <h3>Mortgage Calculator</h3><p class="desc">Estimate your monthly home payment, including property tax and insurance.</p>
+      <h3>Mortgage Calculator</h3><p><a href="mortgage-calculator.html">Open dedicated calculator page</a></p><p class="desc">Estimate your monthly home payment, including property tax and insurance.</p>
       <div class="fields">
         <div class="field"><label for="homePrice">Home price ($)</label><input id="homePrice" type="number" min="0" value="300000"></div>
         <div class="field"><label for="downPayment">Down payment ($)</label><input id="downPayment" type="number" min="0" value="60000"></div>
@@ -74,7 +74,7 @@
       <button class="calc-btn" onclick="mortgageCalc()">Calculate payment</button><div class="result" id="mortResult" aria-live="polite"></div>
     </section>
     <section class="tool" id="compound-interest">
-      <h3>Compound Interest Calculator</h3><p class="desc">See how an initial deposit and regular contributions may grow over time.</p>
+      <h3>Compound Interest Calculator</h3><p><a href="compound-interest-calculator.html">Open dedicated calculator page</a></p><p class="desc">See how an initial deposit and regular contributions may grow over time.</p>
       <div class="fields">
         <div class="field"><label for="principal">Initial investment ($)</label><input id="principal" type="number" min="0" value="5000"></div>
         <div class="field"><label for="monthlyAdd">Monthly contribution ($)</label><input id="monthlyAdd" type="number" min="0" value="200"></div>
@@ -85,7 +85,7 @@
       <button class="calc-btn" onclick="compoundCalc()">Calculate growth</button><div class="result" id="compoundResult" aria-live="polite"></div>
     </section>
     <section class="tool" id="retirement">
-      <h3>Retirement Calculator</h3><p class="desc">Estimate how your retirement savings could grow before you stop working.</p>
+      <h3>Retirement Calculator</h3><p><a href="retirement-calculator.html">Open dedicated calculator page</a></p><p class="desc">Estimate how your retirement savings could grow before you stop working.</p>
       <div class="fields">
         <div class="field"><label for="retBalance">Current retirement savings ($)</label><input id="retBalance" type="number" min="0" value="25000"></div>
         <div class="field"><label for="retMonthly">Monthly contribution ($)</label><input id="retMonthly" type="number" min="0" value="400"></div>
@@ -95,7 +95,7 @@
       <button class="calc-btn" onclick="retirementCalc()">Estimate retirement savings</button><div class="result" id="retResult" aria-live="polite"></div>
     </section>
     <section class="tool" id="tax">
-      <h3>Take-Home Pay Calculator</h3><p class="desc">Get a simple paycheck estimate using your own estimated tax rates.</p>
+      <h3>Take-Home Pay Calculator</h3><p><a href="take-home-pay-calculator.html">Open dedicated calculator page</a></p><p class="desc">Get a simple paycheck estimate using your own estimated tax rates.</p>
       <div class="fields">
         <div class="field"><label for="annualSalary">Annual gross income ($)</label><input id="annualSalary" type="number" min="0" value="65000"></div>
         <div class="field"><label for="payPeriods">Pay frequency</label><select id="payPeriods"><option value="52">Weekly</option><option value="26" selected>Biweekly</option><option value="24">Twice monthly</option><option value="12">Monthly</option></select></div>
@@ -108,7 +108,7 @@
       <p class="fine">This is a planning estimate, not a tax calculation or tax advice. It uses the tax rates you enter and does not account for tax brackets, credits, filing status, or every payroll deduction.</p>
     </section>
     <section class="tool" id="auto-loan">
-      <h3>Auto Loan Calculator</h3><p class="desc">Estimate your car payment and the total interest over the loan.</p>
+      <h3>Auto Loan Calculator</h3><p><a href="auto-loan-calculator.html">Open dedicated calculator page</a></p><p class="desc">Estimate your car payment and the total interest over the loan.</p>
       <div class="fields">
         <div class="field"><label for="carPrice">Vehicle price ($)</label><input id="carPrice" type="number" min="0" value="32000"></div>
         <div class="field"><label for="carDown">Down payment / trade-in ($)</label><input id="carDown" type="number" min="0" value="5000"></div>
@@ -118,7 +118,7 @@
       <button class="calc-btn" onclick="autoCalc()">Calculate car payment</button><div class="result" id="autoResult" aria-live="polite"></div>
     </section>
     <section class="tool" id="loan">
-      <h3>Personal Loan Calculator</h3><p class="desc">Calculate a fixed monthly payment and the total cost of borrowing.</p>
+      <h3>Personal Loan Calculator</h3><p><a href="personal-loan-calculator.html">Open dedicated calculator page</a></p><p class="desc">Calculate a fixed monthly payment and the total cost of borrowing.</p>
       <div class="fields">
         <div class="field"><label for="loanAmount">Loan amount ($)</label><input id="loanAmount" type="number" min="0" value="10000"></div>
         <div class="field"><label for="loanApr">Interest rate / APR (%)</label><input id="loanApr" type="number" min="0" step=".01" value="10"></div>
@@ -165,7 +165,7 @@
   function compoundCalc(){
     const initial=num('principal'),monthly=num('monthlyAdd'),annual=num('compoundRate')/100,years=num('compoundYears'),freq=Number(document.getElementById('compoundFreq').value);
     if(years<=0||years>100){show('compoundResult','Check your numbers','Enter a time period from 1 to 100 years.');return;}
-    const periods=years*freq,rate=Math.pow(1+annual/freq,1/12)-1;
+    const periods=years*freq,rate=Math.pow(1+annual/freq,freq/12)-1;
     let balance=initial;
     for(let i=0;i<years*12;i++) balance=balance*(1+rate)+monthly;
     const contributed=initial+monthly*years*12;
